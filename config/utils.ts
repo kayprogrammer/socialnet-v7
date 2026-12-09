@@ -45,13 +45,12 @@ export class CustomResponse {
 
 export const randomStr = (length: number): string => {
   const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
   let randomString = "";
-
   for (let i = 0; i < length; i++) {
-    const randomIndex = Math.floor(Math.random() * charset.length);
-    randomString += charset.charAt(randomIndex);
+    randomString += charset[bytes[i] % charset.length];
   }
-
   return randomString;
 }
 
